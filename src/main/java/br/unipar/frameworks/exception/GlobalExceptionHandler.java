@@ -31,10 +31,11 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(Exception.class)
     public ResponseEntity<Map<String, Object>> handle(Exception exception) {
+        exception.printStackTrace();
         return ResponseEntity.internalServerError().body(Map.of(
                 "timestamp", LocalDateTime.now().toString(),
-                "error", exception.getClass().getSimpleName(),
-                "message", exception.getMessage()
+                "error", "Internal Server Error",
+                "message", "Ocorreu um erro interno no servidor. Por favor, tente novamente mais tarde."
         ));
     }
 }

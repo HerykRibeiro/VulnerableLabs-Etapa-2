@@ -7,9 +7,10 @@ import br.unipar.frameworks.model.Product;
 import br.unipar.frameworks.repository.CommentRepository;
 import br.unipar.frameworks.repository.ProductRepository;
 import jakarta.validation.Valid;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.web.bind.annotation.*;
-
-import java.util.List;
 
 @RestController
 @RequestMapping("/api/comments")
@@ -24,10 +25,11 @@ public class CommentController {
     }
 
     @GetMapping("/product/{productId}")
-    public List<CommentResponse> listByProduct(@PathVariable Long productId) {
-        return commentRepository.findByProductId(productId).stream()
-                .map(CommentResponse::fromEntity)
-                .toList();
+    public Page<CommentResponse> listByProduct(
+            @PathVariable Long productId,
+            @PageableDefault(size = 10) Pageable pageable) {
+        return commentRepository.findByProductId(productId, pageable)
+                .map(CommentResponse::fromEntity);
     }
 
     @PostMapping

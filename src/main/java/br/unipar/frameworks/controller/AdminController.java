@@ -2,9 +2,10 @@ package br.unipar.frameworks.controller;
 
 import br.unipar.frameworks.dto.UserResponse;
 import br.unipar.frameworks.repository.UserRepository;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.web.bind.annotation.*;
-
-import java.util.List;
 
 @RestController
 @RequestMapping("/api/admin")
@@ -17,10 +18,9 @@ public class AdminController {
     }
 
     @GetMapping("/users")
-    public List<UserResponse> adminUsers() {
-        return userRepository.findAll().stream()
-                .map(UserResponse::fromEntity)
-                .toList();
+    public Page<UserResponse> adminUsers(@PageableDefault(size = 10) Pageable pageable) {
+        return userRepository.findAll(pageable)
+                .map(UserResponse::fromEntity);
     }
 
     @DeleteMapping("/users/{id}")
